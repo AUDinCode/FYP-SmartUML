@@ -23,9 +23,16 @@ app = FastAPI(
 )
 
 # --- 1. CORS PERMISSIONS ---
+raw_origins = os.getenv("ALLOWED_ORIGINS", "*").strip()
+origins = (
+    [o.strip() for o in raw_origins.split(",") if o.strip()]
+    if raw_origins and raw_origins != "*"
+    else ["*"]
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # In production, specify exact origins
+    allow_origins=origins,  # Set ALLOWED_ORIGINS in production (comma-separated)
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

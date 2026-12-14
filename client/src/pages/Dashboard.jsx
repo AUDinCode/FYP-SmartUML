@@ -236,7 +236,12 @@ const Dashboard = () => {
     if (err) { setInputError(err); return; }
     setIsGenerating(true);
     try {
-      const response = await fetch("http://127.0.0.1:8000/generate-diagram", {
+      const apiBaseUrl = (
+        import.meta.env.VITE_API_BASE_URL ||
+        import.meta.env.VITE_API_URL ||
+        "http://127.0.0.1:8000"
+      ).replace(/\/+$/, "");
+      const response = await fetch(`${apiBaseUrl}/generate-diagram`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt: requirements, diagram_type: selectedType.label }),
